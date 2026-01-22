@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    tags: [ 'v*' ]
+permissions:
+  contents: write
+
+jobs:
+  dotnet35:
+    uses: moth1995/ci-templates/.github/workflows/dotnet35-ci.yml@main
+    with:
+      sln_path: FootballKingdomFileExplorer.sln
+      app_project_dir: FootballKingdomFileExplorer
+      test_project_dir: FootballKingdomFileExplorer.Tests
+      test_assembly_name: FootballKingdomFileExplorer.Tests.dll
+      product_prefix: FootballKingdomFileExplorer
+      platforms_json: '["AnyCPU"]'
+      tag_prefix: v
+      run_tests: false
+      enable_release: true
+      retention_days: 7
